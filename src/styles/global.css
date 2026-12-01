@@ -1,15 +1,16 @@
 /* Layout: asymmetric split hero (words left, framed portrait right),
    then a single reading column with a scroll-drawn career timeline. */
+/* Colours: Ocean & Coral. --navy is the deep brand colour, --marigold the accent. */
 :root {
-  --bg: #f4f6fb;
+  --bg: #f2f8f8;
   --surface: #ffffff;
-  --ink: #131a33;
-  --muted: #5a6382;
-  --line: #d9deeb;
-  --navy: #142046;
-  --marigold: #f2a93b;
-  --marigold-ink: #9a5b00;
-  --sky: #dfe8ff;
+  --ink: #0e2a2e;
+  --muted: #4d6a6e;
+  --line: #d3e3e3;
+  --navy: #0f3d3e;
+  --marigold: #ff6b57;
+  --marigold-ink: #c23a26;
+  --sky: #d9efee;
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
@@ -21,28 +22,28 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1226;
-    --surface: #161d38;
-    --ink: #eef1fb;
-    --muted: #a3abc8;
-    --line: #2a3358;
-    --navy: #f2a93b;
-    --marigold: #f2a93b;
-    --marigold-ink: #ffc56b;
-    --sky: #1d2750;
+    --bg: #0a1c1e;
+    --surface: #112a2d;
+    --ink: #e9f5f4;
+    --muted: #9dbcbc;
+    --line: #21403f;
+    --navy: #ff6b57;
+    --marigold: #ff6b57;
+    --marigold-ink: #ff9a8a;
+    --sky: #15373a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1226;
-  --surface: #161d38;
-  --ink: #eef1fb;
-  --muted: #a3abc8;
-  --line: #2a3358;
-  --navy: #f2a93b;
-  --marigold: #f2a93b;
-  --marigold-ink: #ffc56b;
-  --sky: #1d2750;
+  --bg: #0a1c1e;
+  --surface: #112a2d;
+  --ink: #e9f5f4;
+  --muted: #9dbcbc;
+  --line: #21403f;
+  --navy: #ff6b57;
+  --marigold: #ff6b57;
+  --marigold-ink: #ff9a8a;
+  --sky: #15373a;
   color-scheme: dark;
 }
 
