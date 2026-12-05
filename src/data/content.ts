@@ -96,9 +96,9 @@ export const caseStudies: CaseStudy[] = [
     result: 'clearer workflows and fewer errors, backed by unit and integration tests.',
   },
   {
-    meta: 'Rootent Technologies · Anoki',
+    meta: 'Rootent Technologies · Aokhi',
     title: 'One component set for phone and web',
-    body: 'For the Anoki apps I built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
+    body: 'For the Aokhi apps I built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
     result: 'a consistent look on every device, and faster delivery of new features.',
   },
 ];
@@ -116,11 +116,29 @@ export const about = {
 };
 
 export const skillGroups: SkillGroup[] = [
-  { name: 'Front-end', skills: ['React', 'TypeScript', 'JavaScript ES6+', 'Remix / React Router v7', 'HTML5', 'CSS3'] },
-  { name: 'UI & design systems', skills: ['Material UI v5–v7', 'Storybook', 'Figma', 'Component libraries'] },
-  { name: 'Data & state', skills: ['REST', 'GraphQL', 'Redux', 'Zod', 'Schema-driven forms'] },
-  { name: 'Testing', skills: ['Vitest', 'Jest', 'React Testing Library'] },
-  { name: 'Mobile & more', skills: ['React Native', 'Node.js', 'MongoDB', 'Docker', 'Git'] },
+  {
+    name: 'Front-end',
+    skills: ['React', 'TypeScript', 'JavaScript (ES6+)', 'Remix / React Router v7', 'HTML5', 'CSS3', 'Responsive design'],
+  },
+  {
+    name: 'UI & design systems',
+    skills: ['Material UI', 'Storybook', 'Figma'],
+  },
+  { name: 'Data & state', skills: ['REST APIs', 'GraphQL', 'Redux', 'Zod'] },
+  {
+    name: 'Testing',
+    skills: ['Vitest', 'Jest', 'React Testing Library', 'Integration testing of Remix loaders/actions'],
+  },
+  { name: 'Mobile', skills: ['React Native', 'Google Play and App Store releases'] },
+  {
+    name: 'Back-end & tooling',
+    skills: ['Node.js', 'MongoDB', 'Mongoose', 'Git', 'GitHub workflows', 'Docker', 'pnpm', 'Monorepos'],
+  },
+  {
+    name: 'How I work',
+    skills: ['Agile', 'Estimation', 'PR reviews', 'Technical documentation', 'Product demos'],
+  },
+  { name: 'AI tools', skills: ['Claude Code', 'GitHub Copilot'] },
 ];
 
 /** Most recent first */
@@ -136,6 +154,8 @@ export const jobs: Job[] = [
     points: [
       'Led the Material UI v5 to v7 upgrade across all 9 apps.',
       'Designed the shared sidebar, user menu and navigation used suite-wide.',
+      'Built reusable, test-covered components used across the VIRTO apps.',
+      'Created APIs and integrated them into the front end.',
       'Migrated the CarMaker Composer 14 to 15 desktop integration and its APIs.',
       'Built simulation tables, queues, dashboard metrics and Zod-validated forms.',
       'Wrote unit and integration tests for components and Remix loaders and actions.',
@@ -149,7 +169,7 @@ export const jobs: Job[] = [
     start: '2019-06',
     end: '2021-11',
     stripLabel: 'Rootent',
-    summary: 'Cross-platform features for the Anoki mobile and web apps.',
+    summary: 'Cross-platform features for the Aokhi mobile and web apps.',
     points: [
       'Built features in React Native, React, GraphQL and Redux.',
       'Created reusable components shared by mobile and web, with the design team.',
@@ -167,10 +187,10 @@ export const jobs: Job[] = [
     summary: 'Where it started: client websites, web tools and trading platforms.',
     points: [
       'Turned wireframes into responsive sites for more than 10 clients.',
-      'Built a browser-based collaboration tool.',
       'Maintained web products for trading companies including Zerodha and FYERS.',
+      'Took an active part in design discussions and built trading tools.',
     ],
-    tags: ['AngularJS', 'JavaScript', 'jQuery', 'Bootstrap', 'PHP'],
+    tags: ['AngularJS', 'JavaScript', 'jQuery', 'Bootstrap', 'PHP', 'WordPress'],
   },
 ];
 
