@@ -93,26 +93,6 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the dev server with hot reload |
-| `npm run build` | Type-checks, then builds the static site into `dist/` |
-| `npm run preview` | Serves the production build locally |
-| `npm run lint` | Runs ESLint |
-
-## Editing the content
-
-- **Text, jobs, skills, links:** edit [`src/data/content.ts`](src/data/content.ts). Jobs are listed most recent first.
-- **Open to work:** set `availability.openToWork` to `true`. The badge above my name and the contact heading change to say I am looking.
-- **Colours:** change the colour tokens at the top of [`src/styles/global.css`](src/styles/global.css). There is one set for light mode and one for dark mode.
-- **Photo and CV:** replace the files in `public/images/` and `public/resume.pdf`.
-
-## Deployment
-
-The site deploys to **Vercel** automatically on every push to `main`.
-
-`npm run build` produces a fully static site in `dist/`. Because Vite's `base` is set to `'./'`, the same build also works on Netlify, GitHub Pages or any other static host, including from a sub-path.
-
 ## Get in touch
 
 - **Email:** m4manjesh@gmail.com
@@ -121,4 +101,4 @@ The site deploys to **Vercel** automatically on every push to `main`.
 
 ---
 
-<sub>Design and code © Manjesh M Pillai. Feel free to read the code and borrow ideas; please do not republish the site, its text or my photo as your own.</sub>
+<sub>Design and code © Manjesh M Pillai.</sub>
