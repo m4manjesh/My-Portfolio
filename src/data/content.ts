@@ -51,7 +51,7 @@ export const profile = {
   location: 'Bromsgrove, UK',
   currentCompany: 'IPG Automotive',
   intro:
-    'I turn complex, data-heavy products into interfaces people can trust. Since 2022 I have been building VIRTO, IPG Automotive’s suite of vehicle simulation apps, with React, TypeScript and Remix.',
+    'I turn complex, data-heavy products into interfaces people can trust. Since 2022 I have been building VIRTO, IPG Automotive’s suite of vehicle simulation apps, with React, Remix and TypeScript.',
   photo: 'images/photo.webp',
   photoAlt: 'Portrait of Manjesh M Pillai',
   cv: 'resume.pdf',
@@ -72,7 +72,7 @@ export const availability = {
 
 export const stats: Stat[] = [
   { value: '10+', label: 'years in front-end' },
-  { value: '9', label: 'apps on navigation I designed' },
+  { value: '9', label: 'apps on navigation i built' },
   { value: '10+', label: 'client projects delivered' },
 ];
 
