@@ -92,13 +92,13 @@ export const caseStudies: CaseStudy[] = [
   {
     meta: 'IPG Automotive · VIRTO',
     title: 'Simulation data people can act on',
-    body: 'Engineers manage long queues of vehicle simulations. I added sorting, live tab counts, status-driven actions, chart-ready results and Zod validation, so bad data is caught before it reaches the backend.',
+    body: 'Engineers manage long queues of vehicle simulations. I added sorting, live tab counts, status-driven actions, chart-ready results and schema validation, so bad data is caught before it reaches the backend.',
     result: 'clearer workflows and fewer errors, backed by unit and integration tests.',
   },
   {
     meta: 'Rootent Technologies · Aokhi',
     title: 'One component set for phone and web',
-    body: 'For the Aokhi apps I built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
+    body: 'For the Aokhi apps i built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
     result: 'a consistent look on every device, and faster delivery of new features.',
   },
 ];
