@@ -106,7 +106,7 @@ export const caseStudies: CaseStudy[] = [
 export const about = {
   heading: 'I care about the parts users never notice',
   story:
-    'I started out in Kerala with a degree in Economics and a diploma in web design, and I have been building for the web ever since: client sites and trading platforms in Bangalore, a cross-platform app, and now engineering software in the UK. Good front-end work is mostly invisible. Pages load quickly, forms catch mistakes early and nothing breaks after an upgrade.',
+    'I started out in Kerala with a degree in Economics and a diploma in web design, and I have been building for the web ever since: client sites and trading platforms in Bengaluru, a cross-platform app, and now engineering software in the UK. Good front-end work is mostly invisible. Pages load quickly, forms catch mistakes early and nothing breaks after an upgrade.',
   principles: [
     { title: 'Build it once.', text: 'Reusable components and shared layouts, so every screen stays consistent.' },
     { title: 'Check data at the edges.', text: 'Schemas validate what comes in and what goes out.' },
@@ -146,7 +146,7 @@ export const jobs: Job[] = [
   {
     title: 'Front-End Developer',
     company: 'IPG Automotive UK Ltd',
-    location: 'Solihull',
+    location: 'Solihull, UK',
     start: '2022-04',
     end: null,
     stripLabel: 'IPG Automotive',
@@ -165,7 +165,7 @@ export const jobs: Job[] = [
   {
     title: 'UI Developer',
     company: 'Rootent Technologies',
-    location: 'Bangalore',
+    location: 'Bengaluru, India',
     start: '2019-06',
     end: '2021-11',
     stripLabel: 'Rootent',
@@ -180,7 +180,7 @@ export const jobs: Job[] = [
   {
     title: 'Front-End Developer',
     company: 'Domy Innovations Cafe',
-    location: 'Bangalore',
+    location: 'Bengaluru, India',
     start: '2014-07',
     end: '2019-04',
     stripLabel: 'Domy Innovations Cafe',
@@ -195,8 +195,8 @@ export const jobs: Job[] = [
 ];
 
 export const experience = {
-  heading: 'From Bangalore to the West Midlands',
-  stripStart: '2014 · Bangalore',
+  heading: 'From Bengaluru to the West Midlands',
+  stripStart: '2014 · Bengaluru',
   stripEnd: 'Today · UK',
 };
 
@@ -210,9 +210,9 @@ export const education: Qualification[] = [
   {
     when: '2013 – 2014',
     title: 'Diploma in Web Development & Graphic Design',
-    detail: 'Faith InfoTech Academy, Technopark, Trivandrum',
+    detail: 'Faith InfoTech Academy, Technopark, Kerala, India',
   },
-  { when: '2009 – 2012', title: 'BA Economics', detail: 'DB College, Sasthamcotta, Kerala' },
+  { when: '2009 – 2012', title: 'BA Economics', detail: 'DB College, Sasthamcotta, Kerala, India' },
 ];
 
 export const contact = {
