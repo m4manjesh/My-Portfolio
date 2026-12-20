@@ -15,6 +15,7 @@
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
 
   --radius: 18px;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
@@ -101,19 +102,44 @@ body::before {
   padding: 0.85rem var(--gutter-r) 0.85rem var(--gutter);
   display: flex; align-items: center; gap: 1.5rem;
 }
-.brand {
-  font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
-  text-decoration: none; color: var(--ink);
-}
 .nav { display: flex; gap: 1.5rem; margin-left: auto; }
 .nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
 .nav a:hover { color: var(--ink); }
+
+/* Theme toggle: a dial with a coral spinner arc. Each click spins it one full turn
+   (--turns is set from Header) while the sun and moon swap places mid-spin. */
 .theme-toggle {
-  width: 40px; height: 40px; border-radius: 50%;
+  position: relative; flex: none;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  display: grid; place-items: center; cursor: pointer;
+  cursor: pointer;
 }
-.theme-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.theme-dial {
+  position: absolute; inset: -1px; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: var(--marigold);
+  transform: rotate(calc(var(--turns, 0) * 360deg));
+  transition: transform .7s cubic-bezier(.65, 0, .35, 1);
+}
+@media (hover: hover) {
+  .theme-toggle:hover { color: var(--marigold-ink); }
+  .theme-toggle:hover .theme-dial { transform: rotate(calc(var(--turns, 0) * 360deg + 35deg)); }
+}
+.theme-icon {
+  position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
+  transition: opacity .3s ease, transform .55s cubic-bezier(.65, 0, .35, 1);
+}
+.icon-sun { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.icon-moon { fill: currentColor; }
+.icon-moon .icon-star { fill: var(--marigold); }
+
+/* Show the icon for the mode you are in: sun in light, moon in dark */
+.icon-moon { opacity: 0; transform: scale(.3) rotate(-120deg); }
+:root[data-theme="dark"] .icon-sun { opacity: 0; transform: scale(.3) rotate(120deg); }
+:root[data-theme="dark"] .icon-moon { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { opacity: 0; transform: scale(.3) rotate(120deg); }
+  :root:not([data-theme="light"]) .icon-moon { opacity: 1; transform: none; }
+}
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); overflow: hidden; }
@@ -456,15 +482,13 @@ body::before {
   .photo-code { display: none; }
 }
 
-/* ---------- logo: <MJ /> ---------- */
+/* ---------- logo: handwritten "Manjesh." ---------- */
 .brand {
-  display: inline-flex; align-items: baseline;
-  font-family: var(--font-mono); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em;
+  font-family: var(--font-hand); font-weight: 700; font-size: 2.1rem; line-height: 1;
   color: var(--ink); text-decoration: none; white-space: nowrap;
 }
-.brand .brand-br { color: var(--muted); font-weight: 400; }
-.brand .brand-sl { color: var(--marigold); }
-.brand:hover .brand-sl { color: var(--marigold-ink); }
+.brand .brand-dot { color: var(--marigold); }
+.brand:hover .brand-dot { color: var(--marigold-ink); }
 
 /* Badge dot when not actively job hunting: steady accent dot, no pulse */
 .dot.is-busy { background: var(--marigold); box-shadow: none; animation: none; }
