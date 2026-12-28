@@ -25,8 +25,7 @@ export interface Job {
   start: string;
   /** ISO year-month, or null while it is your current job */
   end: string | null;
-  /** Short name used on the career strip */
-  stripLabel: string;
+  icon: 'steering-wheel' | 'smartphone' | 'code-window';
   summary: string;
   points: string[];
   tags: string[];
@@ -60,9 +59,11 @@ export const profile = {
 
 /**
  * The small badge above your name, and the contact heading.
+ * Set showHeroBadge to true to display the badge.
  * Set openToWork to true when you start looking for a new role.
  */
 export const availability = {
+  showHeroBadge: false,
   openToWork: false,
   openBadge: 'Open to front-end roles in the UK',
   currentBadge: 'Currently building automotive simulation tools',
@@ -71,9 +72,9 @@ export const availability = {
 };
 
 export const stats: Stat[] = [
-  { value: '10+', label: 'years in front-end' },
-  { value: '9', label: 'apps on navigation i built' },
-  { value: '10+', label: 'client projects delivered' },
+  { value: '11+', label: 'years in front-end' },
+  { value: '10+', label: 'apps on navigation i built' },
+  { value: '15+', label: 'client projects delivered' },
 ];
 
 export const caseStudies: CaseStudy[] = [
@@ -149,7 +150,7 @@ export const jobs: Job[] = [
     location: 'Solihull, UK',
     start: '2022-04',
     end: null,
-    stripLabel: 'IPG Automotive',
+    icon: 'steering-wheel',
     summary: 'Building VIRTO, a suite of automotive simulation apps used by vehicle engineers.',
     points: [
       'Led the Material UI v5 to v7 upgrade across all 9 apps.',
@@ -168,7 +169,7 @@ export const jobs: Job[] = [
     location: 'Bengaluru, India',
     start: '2019-06',
     end: '2021-11',
-    stripLabel: 'Rootent',
+    icon: 'smartphone',
     summary: 'Cross-platform features for the Anokhi mobile and web apps.',
     points: [
       'Built features in React Native, React, GraphQL and Redux.',
@@ -183,7 +184,7 @@ export const jobs: Job[] = [
     location: 'Bengaluru, India',
     start: '2014-07',
     end: '2019-04',
-    stripLabel: 'Domy Innovations Cafe',
+    icon: 'code-window',
     summary: 'Where it started: client websites, web tools and trading platforms.',
     points: [
       'Turned wireframes into responsive sites for more than 10 clients.',
@@ -196,8 +197,8 @@ export const jobs: Job[] = [
 
 export const experience = {
   heading: 'From Bengaluru to the West Midlands',
-  stripStart: '2014 · Bengaluru',
-  stripEnd: 'Today · UK',
+  indexLabel: 'Career chapters',
+  scrollHint: 'Scroll from my current role back to where it started.',
 };
 
 export const education: Qualification[] = [

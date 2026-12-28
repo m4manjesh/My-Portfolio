@@ -6,21 +6,23 @@ export function Hero() {
     <section className="hero">
       <div className="hero-inner">
         <div className="hero-text">
-          <p className="eyebrow">
-            <span className={`dot${availability.openToWork ? '' : ' is-busy'}`} aria-hidden="true" />
-            {availability.openToWork ? availability.openBadge : availability.currentBadge}
-          </p>
+          {availability.showHeroBadge && (
+            <p className="eyebrow">
+              <span className={`dot${availability.openToWork ? '' : ' is-busy'}`} aria-hidden="true" />
+              {availability.openToWork ? availability.openBadge : availability.currentBadge}
+            </p>
+          )}
           <h1 className="hero-name">
-            <span className="hi">Hi, I am</span>
+            <span className="hi">Hi, I'm</span>
             <span className="name">{profile.fullName}</span>
           </h1>
           <p className="hero-role">{profile.role}</p>
           <p className="hero-intro">{profile.intro}</p>
           <div className="hero-cta">
-            <a className="btn btn-solid" href="#work">
+            <a className="btn btn-solid slide-fill" href="#work">
               See selected work
             </a>
-            <a className="btn btn-ghost" href={profile.cv} target="_blank" rel="noopener">
+            <a className="btn btn-ghost slide-fill" href={profile.cv} target="_blank" rel="noopener">
               Download CV
             </a>
           </div>

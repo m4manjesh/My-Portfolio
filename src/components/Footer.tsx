@@ -7,7 +7,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {profile.fullName}
         </span>
-        <a href="#top">Back to top ↑</a>
+        <a className="slide-fill" href="#top">Back to top ↑</a>
       </div>
     </footer>
   );

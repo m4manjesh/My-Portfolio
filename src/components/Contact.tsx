@@ -40,14 +40,14 @@ export function Contact() {
           <a className="email" ref={emailRef} href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
-          <button className="btn btn-ghost copy" type="button" onClick={copyEmail}>
+          <button className="btn btn-ghost copy slide-fill" type="button" onClick={copyEmail}>
             {copied ? 'Copied' : 'Copy email'}
           </button>
         </div>
         <ul className="socials">
           {contact.links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noopener">
+              <a className="slide-fill" href={link.href} target="_blank" rel="noopener">
                 {link.label} ↗
               </a>
             </li>

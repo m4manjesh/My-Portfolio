@@ -1,12 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-/**
- * Tracks how far the reader has scrolled through the timeline.
- * Returns the height of the drawn line in px, and which items have been reached.
- */
 export function useTimelineProgress(listRef: RefObject<HTMLOListElement>, count: number) {
-  const [drawn, setDrawn] = useState(0);
-  const [passed, setPassed] = useState<boolean[]>(() => Array(count).fill(false));
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const list = listRef.current;
@@ -15,25 +10,32 @@ export function useTimelineProgress(listRef: RefObject<HTMLOListElement>, count:
 
     const update = () => {
       frame = 0;
-      const rect = list.getBoundingClientRect();
-      const mark = window.innerHeight * 0.6;
-      setDrawn(Math.max(0, Math.min(rect.height, mark - rect.top)));
-      const nodes = list.querySelectorAll<HTMLElement>('.t-node');
-      setPassed(Array.from(nodes, (n) => n.getBoundingClientRect().top < mark));
+      // A chapter reached via its anchor must also count as visible beneath the sticky index.
+      const anchorInset = Number.parseFloat(getComputedStyle(list).scrollMarginTop);
+      const mark = Math.max(anchorInset + 1, window.innerHeight * 0.45);
+      let current = 0;
+      for (let i = 1; i < list.children.length; i += 1) {
+        if (list.children[i].getBoundingClientRect().top > mark) break;
+        current = i;
+      }
+      setActive(current);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
     update();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(list);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
   }, [listRef, count]);
 
-  return { drawn, passed };
+  return active;
 }

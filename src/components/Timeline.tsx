@@ -1,7 +1,46 @@
-import { useRef } from 'react';
-import type { Job } from '../data/content';
+import { useRef, type ReactNode } from 'react';
+import { experience, type Job } from '../data/content';
 import { useTimelineProgress } from '../hooks/useTimelineProgress';
 import { formatMonth } from '../lib/dates';
+
+const jobIcons: Record<Job['icon'], ReactNode> = {
+  'steering-wheel': (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M3 11l7 1m4 0 7-1M12 14v7" />
+    </>
+  ),
+  smartphone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  'code-window': (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 8h18M10 11l-3 3 3 3m4-6 3 3-3 3" />
+    </>
+  ),
+};
+
+function JobIcon({ icon }: { icon: Job['icon'] }) {
+  return (
+    <span className="t-icon-badge" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {jobIcons[icon]}
+      </svg>
+    </span>
+  );
+}
 
 function JobCard({ job }: { job: Job }) {
   return (
@@ -29,20 +68,37 @@ function JobCard({ job }: { job: Job }) {
   );
 }
 
-/** Alternating timeline whose line draws as you scroll; each dot lights up as you reach it. */
 export function Timeline({ jobs }: { jobs: Job[] }) {
   const listRef = useRef<HTMLOListElement>(null);
-  const { drawn, passed } = useTimelineProgress(listRef, jobs.length);
+  const active = useTimelineProgress(listRef, jobs.length);
+  const chapters = jobs.map((job) => ({
+    job,
+    id: `role-${job.start}`,
+  }));
 
   return (
-    <ol className="timeline" ref={listRef}>
-      {jobs.map((job, i) => (
-        <li key={job.company + job.start} className={`t-item${passed[i] ? ' passed' : ''}`}>
-          <div className="t-node" aria-hidden="true" />
-          <JobCard job={job} />
-        </li>
-      ))}
-      <li className="timeline-progress" aria-hidden="true" style={{ height: drawn }} />
-    </ol>
+    <div className="timeline">
+      <nav className="t-index" aria-label={experience.indexLabel}>
+        <p className="t-index-title">{experience.indexLabel}</p>
+        <p className="t-scroll-hint">{experience.scrollHint}</p>
+        <ol>
+          {chapters.map(({ job, id }, i) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={i === active ? 'step' : undefined}>
+                <JobIcon icon={job.icon} />
+                <span className="t-index-company">{job.company}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <ol className="t-chapters" ref={listRef}>
+        {chapters.map(({ job, id }, i) => (
+          <li key={id} id={id} tabIndex={-1} className={`t-item${i === active ? ' is-current' : ''}`}>
+            <JobCard job={job} />
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
