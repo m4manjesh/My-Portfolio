@@ -104,14 +104,14 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const about = {
-  heading: 'I care about the parts users never notice',
+  heading: 'Focused on the details users never notice',
   story:
-    'I started out in Kerala with a degree in Economics and a diploma in web design, and I have been building for the web ever since: client sites and trading platforms in Bengaluru, a cross-platform app, and now engineering software in the UK. Good front-end work is mostly invisible. Pages load quickly, forms catch mistakes early and nothing breaks after an upgrade.',
+    'I studied Economics and then Web Development & Graphic Design in Kerala, India, and have built for the web ever since. I spent more than seven years in Bengaluru delivering client websites, trading platforms and a cross-platform mobile app, before moving to the UK to build simulation software for vehicle engineers. The best front-end work often goes unnoticed: pages load quickly, forms catch errors early and upgrades ship without regressions.',
   principles: [
-    { title: 'Build it once.', text: 'Reusable components and shared layouts, so every screen stays consistent.' },
-    { title: 'Check data at the edges.', text: 'Schemas validate what comes in and what goes out.' },
-    { title: 'Test what matters.', text: 'Tests cover the flows users depend on, not just the code.' },
-    { title: 'Work in the open.', text: 'Clear estimates, careful code reviews, written docs and regular demos.' },
+    { title: 'Build once, reuse everywhere.', text: 'Shared components and layouts keep every screen consistent and easier to maintain.' },
+    { title: 'Validate at the boundaries.', text: 'Schema validation checks data on the way in and on the way out, so problems surface early.' },
+    { title: 'Test what users rely on.', text: 'Unit and integration tests focus on the workflows that matter most, not just code coverage.' },
+    { title: 'Work transparently.', text: 'Realistic estimates, thorough code reviews, clear documentation and regular demos.' },
   ],
 };
 
@@ -124,21 +124,21 @@ export const skillGroups: SkillGroup[] = [
     name: 'UI & design systems',
     skills: ['Material UI', 'Storybook', 'Figma'],
   },
-  { name: 'Data & state', skills: ['REST APIs', 'GraphQL', 'Redux', 'Zod'] },
+  { name: 'APIs, data & state', skills: ['REST APIs', 'GraphQL', 'Redux', 'Zod schema validation'] },
   {
     name: 'Testing',
-    skills: ['Vitest', 'Jest', 'React Testing Library', 'Integration testing of Remix loaders/actions'],
+    skills: ['Vitest', 'Jest', 'React Testing Library'],
   },
-  { name: 'Mobile', skills: ['React Native', 'Google Play and App Store releases'] },
+  { name: 'Mobile', skills: ['React Native', 'App Store & Google Play releases'] },
   {
     name: 'Back-end & tooling',
-    skills: ['Node.js', 'MongoDB', 'Mongoose', 'Git', 'GitHub workflows', 'Docker', 'pnpm', 'Monorepos'],
+    skills: ['Node.js', 'MongoDB', 'Docker', 'Git', 'GitHub workflows', 'pnpm', 'Monorepos'],
   },
   {
-    name: 'How I work',
-    skills: ['Agile', 'Estimation', 'PR reviews', 'Technical documentation', 'Product demos'],
+    name: 'Ways of working',
+    skills: ['Agile delivery', 'Effort estimation', 'Code reviews', 'Technical documentation', 'Product demos'],
   },
-  { name: 'AI tools', skills: ['Claude Code', 'GitHub Copilot'] },
+  { name: 'AI-assisted development', skills: ['Claude Code', 'GitHub Copilot'] },
 ];
 
 /** Most recent first */
