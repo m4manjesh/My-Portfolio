@@ -14,7 +14,7 @@ export default function App() {
   return (
     <>
       <Header onToggleTheme={toggle} />
-      <main id="top">
+      <main>
         <Hero />
         <SelectedWork />
         <About />

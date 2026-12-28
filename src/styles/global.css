@@ -20,6 +20,9 @@
   --radius: 18px;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --theme-toggle-size: 34px;
+  --topbar-padding-block: 0.85rem;
+  --topbar-height: calc(var(--theme-toggle-size) + 2 * var(--topbar-padding-block) + 1px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -99,7 +102,7 @@ body::before {
 .topbar.scrolled { border-bottom-color: var(--line); }
 .topbar-inner {
   max-width: 1120px; margin: 0 auto;
-  padding: 0.85rem var(--gutter-r) 0.85rem var(--gutter);
+  padding: var(--topbar-padding-block) var(--gutter-r) var(--topbar-padding-block) var(--gutter);
   display: flex; align-items: center; gap: 1.5rem;
 }
 .nav { display: flex; gap: 1.5rem; margin-left: auto; }
@@ -123,7 +126,7 @@ body::before {
    (--turns is set from Header) while the sun and moon swap places mid-spin. */
 .theme-toggle {
   position: relative; flex: none;
-  width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  width: var(--theme-toggle-size); height: var(--theme-toggle-size); padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   cursor: pointer;
   transition: color .2s ease;
@@ -157,27 +160,34 @@ body::before {
 }
 
 /* ---------- hero ---------- */
-.hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); overflow: hidden; }
+.hero {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); overflow: hidden;
+}
+@media (min-width: 1025px) and (pointer: fine) {
+  .hero {
+    min-height: calc(100vh - var(--topbar-height));
+    min-height: calc(100dvh - var(--topbar-height));
+    display: grid; align-items: center;
+  }
+}
 .hero-inner {
-  max-width: 1120px; margin: 0 auto;
+  width: 100%; max-width: 1120px; margin: 0 auto;
   padding-left: var(--gutter); padding-right: var(--gutter-r);
   display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
 .hero-text { min-width: 0; }
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  font-size: 0.9rem; font-weight: 500; color: var(--muted);
-  background: var(--surface); border: 1px solid var(--line);
-  padding: 0.35rem 0.9rem 0.35rem 0.7rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.82rem; font-weight: 500; color: var(--muted);
 }
 .dot {
-  width: 9px; height: 9px; border-radius: 50%; background: #2fbf71;
+  width: 7px; height: 7px; border-radius: 50%; background: #2fbf71;
   box-shadow: 0 0 0 0 rgba(47,191,113,.5); animation: ping 2.2s infinite;
 }
 @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(47,191,113,0); } 100% { box-shadow: 0 0 0 0 rgba(47,191,113,0); } }
 
-.hero-name { margin-top: 1.4rem; }
 .hero-name .hi {
   display: block; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem);
   color: var(--muted); letter-spacing: -0.01em;

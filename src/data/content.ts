@@ -58,7 +58,7 @@ export const profile = {
 } as const;
 
 /**
- * The small badge above your name, and the contact heading.
+ * The status line below your role, and the contact heading.
  * Set showHeroBadge to true to display the badge.
  * Set openToWork to true when you start looking for a new role.
  */
