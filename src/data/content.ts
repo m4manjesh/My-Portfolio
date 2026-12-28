@@ -220,7 +220,6 @@ export const contact = {
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/manjesh-m-pillai' },
     { label: 'GitHub', href: 'https://github.com/m4manjesh' },
-    { label: 'CV (PDF)', href: 'resume.pdf' },
   ] satisfies Link[],
 };
 
