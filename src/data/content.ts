@@ -96,9 +96,9 @@ export const caseStudies: CaseStudy[] = [
     result: 'clearer workflows and fewer errors, backed by unit and integration tests.',
   },
   {
-    meta: 'Rootent Technologies · Aokhi',
+    meta: 'Rootent Technologies · Anokhi',
     title: 'One component set for phone and web',
-    body: 'For the Aokhi apps i built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
+    body: 'For the Anokhi apps i built features in React Native and React, with reusable components shared across mobile and web, and helped ship releases to Google Play and the App Store.',
     result: 'a consistent look on every device, and faster delivery of new features.',
   },
 ];
@@ -124,7 +124,7 @@ export const skillGroups: SkillGroup[] = [
     name: 'UI & design systems',
     skills: ['Material UI', 'Storybook', 'Figma'],
   },
-  { name: 'APIs, data & state', skills: ['REST APIs', 'GraphQL', 'Redux', 'Zod schema validation'] },
+  { name: 'APIs, data & state', skills: ['REST APIs', 'GraphQL', 'Redux', 'Zod', "Webhooks"] },
   {
     name: 'Testing',
     skills: ['Vitest', 'Jest', 'React Testing Library'],
@@ -169,7 +169,7 @@ export const jobs: Job[] = [
     start: '2019-06',
     end: '2021-11',
     stripLabel: 'Rootent',
-    summary: 'Cross-platform features for the Aokhi mobile and web apps.',
+    summary: 'Cross-platform features for the Anokhi mobile and web apps.',
     points: [
       'Built features in React Native, React, GraphQL and Redux.',
       'Created reusable components shared by mobile and web, with the design team.',
